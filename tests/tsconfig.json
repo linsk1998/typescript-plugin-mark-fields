@@ -1,0 +1,27 @@
+{
+	"compilerOptions": {
+		"lib": [ "DOM", "ESNext" ],
+		"target": "ESNext",
+		"module": "esnext",
+		"moduleDetection": "force",
+		"esModuleInterop": false,
+		"strict": false,
+		"skipLibCheck": true,
+		"declaration": false,
+		"sourceMap": false,
+		"newLine": "LF",
+		"outDir": "./fixtures",
+		"plugins": [
+			{
+				"transform": "../dist/index.js"
+			}
+		]
+	},
+	"include": [
+		"./cases/*.ts"
+	],
+	"exclude": [
+		"node_modules",
+		"dist"
+	]
+}
