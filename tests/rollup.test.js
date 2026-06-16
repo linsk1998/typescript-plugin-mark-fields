@@ -3,7 +3,7 @@ const path = require('path');
 const assert = require('assert');
 const rollup = require('rollup');
 const typescript = require('@rollup/plugin-typescript');
-const polyfillPlugin = require('../dist/index.js').default;
+const plugin = require('../dist/index.js').default;
 
 it("rollup", async function() {
 	// 定义 TypeScript 配置文件路径
@@ -20,7 +20,7 @@ it("rollup", async function() {
 				tsconfig: tsConfigPath,
 				transformers: (program) => ({
 					before: [
-						polyfillPlugin(program, {})
+						plugin(program, {})
 					]
 				})
 			}),

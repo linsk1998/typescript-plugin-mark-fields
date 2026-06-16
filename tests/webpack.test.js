@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const assert = require('assert');
 const webpack = require("webpack");
-const polyfillPlugin = require('../dist/index.js').default;
+const plugin = require('../dist/index.js').default;
 
 it("webpack", function() {
 	// 定义 TypeScript 配置文件路径
@@ -33,7 +33,7 @@ it("webpack", function() {
 						configFile: tsConfigPath,
 						getCustomTransformers: (program) => ({
 							before: [
-								polyfillPlugin(program, {})
+								plugin(program, {})
 							]
 						})
 					}
